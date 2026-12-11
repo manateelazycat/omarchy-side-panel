@@ -6,6 +6,7 @@ function hash(text) {
 }
 function packagedFile(id, source) {
     if (/flclash|com\.follow\.clash/i.test(id)) return "tray/flclash.svg";
+    if (/lazycat-ime|猫输入法/i.test(id)) return "tray/lazycat-ime.svg";
     return /lzc-client|lazycat|懒猫/i.test(id) ? "tray/lazycat.svg" : "";
 }
 function simplify(points, epsilon) {
