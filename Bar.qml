@@ -209,9 +209,10 @@ Item {
             _switchPanelFrom: function(owner, direction) { return root.switchPanelFrom(owner, direction); },
             _targetBelongsToWindow: function(target, window) { return root.targetBelongsToWindow(target, window); },
             _moduleWidgets: function(requestedId) { return requestedId === id ? root.moduleWidgets(id) : []; },
-            _run: function(command) { root.run(command); },
-            _setCenterHoverRevealSuppressed: function(value) { root.setCenterHoverRevealSuppressed(value); }
+            _run: function(command) { root.run(command); }
         });
+        if ("_setCenterHoverRevealSuppressed" in api)
+            api._setCenterHoverRevealSuppressed = function(value) { root.setCenterHoverRevealSuppressed(value); };
         api.foreground = Qt.binding(function() { return root.foreground; });
         api.barForeground = Qt.binding(function() { return root.barForeground; });
         api.background = Qt.binding(function() { return root.background; });
@@ -221,7 +222,7 @@ Item {
         api.vertical = true;
         api.barSize = root.barSize;
         api.foregroundAnimationEnabled = true;
-        api.centerSectionRevealHeld = true;
+        if ("centerSectionRevealHeld" in api) api.centerSectionRevealHeld = true;
         api.activePopout = Qt.binding(function() { return root.activePopoutPluginId === id ? root.activePopout : (root.activePopout ? api.foreignPopoutMarker : null); });
         api.clickTargets = Qt.binding(function() { return root.pluginClickTargets.filter(function(record) { return record.id === id; }).map(function(record) { return record.target; }); });
         api.layoutConfig = Qt.binding(function() { return JSON.parse(JSON.stringify(root.layoutConfig)); });
