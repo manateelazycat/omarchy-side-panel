@@ -244,8 +244,15 @@ Item {
             });
         }
     }
+    property bool dockDisableRequested: false
+    function disableConflictingDock() {
+        if (dockDisableRequested || !manifest || !manifest.id) return;
+        dockDisableRequested = true;
+        Quickshell.execDetached(["omarchy", "plugin", "disable", "omarchy.dock"]);
+    }
     onBarConfigChanged: applyConfig()
-    Component.onCompleted: { applyConfig(); refreshIconOrder(); }
+    onManifestChanged: disableConflictingDock()
+    Component.onCompleted: { applyConfig(); refreshIconOrder(); disableConflictingDock(); }
     Timer {
         id: tooltipTimer
         interval: 350
