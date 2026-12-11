@@ -46,7 +46,7 @@ PanelWindow {
     Behavior on revealProgress {
         NumberAnimation { duration: surface.host.options.animationDuration; easing.type: Easing.OutCubic }
     }
-    ScreenMoveRemap { id: remapGuard; window: surface }
+    PanelUi.ScreenMoveRemap { id: remapGuard; window: surface }
 
     // Each edge remains mapped at a fixed position, with a 2px input strip.
     mask: Region {
@@ -349,7 +349,7 @@ PanelWindow {
         WlrLayershell.namespace: "omarchy-side-panel-right"
         WlrLayershell.layer: WlrLayer.Top
         WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
-        ScreenMoveRemap { id: rightRemap; window: rightWindow }
+        PanelUi.ScreenMoveRemap { id: rightRemap; window: rightWindow }
         mask: Region {
             Region {
                 x: rightWindow.width - surface.host.options.triggerWidth
